@@ -7,9 +7,15 @@ public class Main {
        Player p3=new Player ("Bobby fischer","bobby",2875);
        ChessGame game1 = new ChessGame(p1,p2);
        ChessGame game2 = new ChessGame(p1,p3);
-       ArrayList<ChessGame> games  = new ArrayList<>();
-       games.add(game1);
-       games.add(game2);
+       
+      
+    GameManager manager  = new GameManager ();
+        manager.addGame(game1);
+        manager.addGame(game2);
+      manager.displayAllGames();
+      
+
+
      
     
   }
