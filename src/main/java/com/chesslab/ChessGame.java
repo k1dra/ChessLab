@@ -4,7 +4,9 @@ public class ChessGame {
     private Player whitePlayer;
     private Player blackPlayer;
     private GameResult result;
-    
+    private int gameId;
+    private static int nextGameId=1;
+
     public ChessGame(Player white,Player black){
         if(white==null){
             throw new IllegalArgumentException("Player can't be null");
@@ -16,6 +18,7 @@ public class ChessGame {
         this.whitePlayer= white;
         this.blackPlayer = black;
         this.result  = GameResult.ONGOING;
+        this.gameId = nextGameId++;
     }
     public void displayGameInfo(){
         System.out.println("white Player : "+whitePlayer.getUsername());
@@ -37,5 +40,8 @@ public class ChessGame {
     }
      public Player getBlackPlayer(){
         return blackPlayer;
+     }
+     public int getGameId(){
+         return gameId;
      }
 }
