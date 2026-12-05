@@ -56,4 +56,18 @@ public class GameManager {
       
     }
 
+ public ArrayList <ChessGame> findGamesByPlayer(Player p){
+    if(p==null){
+        throw new IllegalArgumentException("The player can't be NUll");
+    }
+
+    ArrayList<ChessGame> games=new ArrayList<>();
+     for(ChessGame game:this.games){
+        if(p.getUsername().equals(game.getWhitePlayer().getUsername())||p.getUsername().equals(game.getBlackPlayer().getUsername())){
+        games.add(game);
+        }
+     }
+     return games;
+ }
+
 }

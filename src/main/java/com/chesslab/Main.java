@@ -11,7 +11,7 @@ public class Main {
        ChessGame game2 = new ChessGame(p1,p3);
        ChessGame game3 = new ChessGame(p2,p3);
       
-  GameManager manager  = new GameManager ();
+ /*  GameManager manager  = new GameManager ();
 //adding gGame
   manager.addGame(game1);
   manager.addGame(game2);
@@ -35,11 +35,26 @@ manager.removeGameId(1);
 manager.displayAllGames();
 
 System.out.println(manager.removeGameId(8));
+*/
 
+PlayerManager playerManager = new PlayerManager();
+boolean playerResult = playerManager.addPlayer(p1);
+System.out.println(playerResult);
+playerResult=playerManager.addPlayer(new Player("another magnue","MAGNUS",2000));
+System.out.println(playerResult);   
+Player foundPlayer  = playerManager.findPlayerByUsername("magnus");
+System.out.println("Username: "+foundPlayer.getUsername());
+Player missingPlayer = playerManager.findPlayerByUsername("neymar");
 
+System.out.println(missingPlayer);
+if (missingPlayer != null) {
+    System.out.println(missingPlayer.getUsername());
+} else {
+    System.out.println("Player not found!");
+}
+Player misingPlayer = playerManager.findPlayerByUsername("neymar");
 
+System.out.println(misingPlayer.getUsername());
 
-     
-    
   }
 }
