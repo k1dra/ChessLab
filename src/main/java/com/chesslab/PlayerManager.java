@@ -38,4 +38,16 @@ public class PlayerManager {
         }
         return null;
       }
+      public boolean isRegistered(Player player){
+         if(player==null){
+            return false;
+         }
+         for(Player p:players){
+            if(player==p){
+                return true;
+
+            }
+         }
+        return false;
+      }
 }

@@ -4,15 +4,24 @@ import java.util.ArrayList;
 
 public class GameManager {
     private ArrayList<ChessGame> games;
-
-    public GameManager() {
+    private PlayerManager playerManager;
+    public GameManager(PlayerManager playerManager) {
         this.games = new ArrayList<>();
+        if(playerManager==null){
+            throw new IllegalArgumentException("Invalid Player Manager");
+        }
+        this.playerManager=playerManager;
     }
 
     public void addGame(ChessGame game) {
         if (game == null) {
             throw new IllegalArgumentException("Invalid Game");
         }
+        if(!(playerManager.isRegistered(game.getWhitePlayer()))
+            ||!(playerManager.isRegistered(game.getBlackPlayer()))){
+          
+                throw new IllegalArgumentException("Invalid Player");
+                }
 
         games.add(game);
     }
@@ -23,7 +32,7 @@ public class GameManager {
         } else {
             int index = 0;
             for (ChessGame game : games) {
-                System.out.print("Games " + (index + 1) + " :");
+                System.out.println("Games " + (index + 1)+"\n========================= ");
                 game.displayGameInfo();
                 index++;
             }
@@ -63,11 +72,17 @@ public class GameManager {
 
     ArrayList<ChessGame> games=new ArrayList<>();
      for(ChessGame game:this.games){
-        if(p.getUsername().equals(game.getWhitePlayer().getUsername())||p.getUsername().equals(game.getBlackPlayer().getUsername())){
+        if(p==game.getWhitePlayer()||p==game.getBlackPlayer()){
         games.add(game);
         }
      }
      return games;
+ }
+ public ChessGame createGame(Player white,Player black){
+    ChessGame game =new ChessGame(white,black);
+      addGame(game);
+     return game;
+   
  }
 
 }
