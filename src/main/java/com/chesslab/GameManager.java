@@ -51,7 +51,7 @@ public class GameManager {
 
     }
 
-    public boolean removeGameId(int id){
+    public boolean removeGameById(int id){
        
          ChessGame game = findGameById(id);
         if(game!=null){
@@ -83,6 +83,9 @@ public class GameManager {
       addGame(game);
      return game;
    
+ }
+ public ArrayList<ChessGame> getAllGames(){
+    return new ArrayList<>(games);
  }
 
 }

@@ -1,0 +1,2 @@
+1,magnus,hikaru,WHITE_WON
+2,hikaru,magnus,BLACK_WON

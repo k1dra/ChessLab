@@ -30,7 +30,9 @@ public class PlayerFileHandler {
                
               
                 
-              playerManager.addPlayer(player);
+             if(!playerManager.addPlayer(player)){
+                  System.out.println("Duplicate player skipped: " + username);
+             } 
 
          
             
