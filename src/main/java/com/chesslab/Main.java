@@ -1,30 +1,43 @@
 package com.chesslab;
-public class Main{
-   public static void main(String[] args){
-     PlayerManager playerManager = new PlayerManager();
-     Player p1=new Player("Magnus","magnus",2850);
-     Player p2=new Player("Hikaru","hikaru",2800);
 
-  playerManager.addPlayer(p1);
-  playerManager.addPlayer(p2);
+import java.nio.file.Path;
+import java.util.List;
+import java.io.IOException;
+
+public class Main {
+   public static void main(String[] args) {
+      PlayerManager playerManager = new PlayerManager();
+     
+      Path filePath = Path.of("players.txt");
+      PlayerFileHandler fileHandler = new PlayerFileHandler();
+      try{
+         fileHandler.loadPlayers(filePath,playerManager);
+
+      }
+      catch(IOException e){
+         System.out.println("Player loading error  : "+e.getMessage());
+      }
+
+    Player loaded1 = playerManager.findPlayerByUsername("magnus");
+    Player loaded2  = playerManager.findPlayerByUsername("hikaru");
+    if(loaded1==null){
+         System.out.println("Cann't find the Player ");
+
+    }
+    else{
+        loaded1.displayInfo();
+    }
+    if(loaded2 == null){
+     System.out.println("Cann't find the Player");
+    }
+    else{
+      loaded2.displayInfo();
+    }
   
-    GameManager manager=new GameManager(playerManager);
-    ChessGame game = manager.createGame(p1, p2);
-    game.displayGameInfo();
-Player stranger = new Player("Unknown", "unknown", 1200);
-
-
-try{
-ChessGame invalidGame = manager.createGame(stranger, p1);
-}
-catch(IllegalArgumentException e){ 
-System.out.println(e.getMessage());
-}
-manager.displayAllGames();
-
+   
 
 
 
    }
-  
+
 }

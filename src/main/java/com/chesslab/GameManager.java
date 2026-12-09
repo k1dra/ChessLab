@@ -56,7 +56,7 @@ public class GameManager {
          ChessGame game = findGameById(id);
         if(game!=null){
         
-         return   games.remove(game);
+            return   games.remove(game);
         }
         else{
           return   false;

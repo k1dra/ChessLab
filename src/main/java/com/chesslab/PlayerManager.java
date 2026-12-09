@@ -50,4 +50,7 @@ public class PlayerManager {
          }
         return false;
       }
+      public ArrayList<Player> getAllPlayers(){
+        return new ArrayList <> (players);
+      }
 }
