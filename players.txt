@@ -1,2 +1,6 @@
 Magnus,magnus,2850
+
 Hikaru,hikaru,2800
+Fabiano,fabiano,ABC
+Ardi,ardi,1500
+,mystery,1200

@@ -1,5 +1,4 @@
 package com.chesslab;
-
 public class ChessGame {
     private Player whitePlayer;
     private Player blackPlayer;
@@ -8,17 +7,33 @@ public class ChessGame {
     private static int nextGameId=1;
 
     public ChessGame(Player white,Player black){
-        if(white==null){
+         this(white,black,nextGameId++);
+      
+    }
+    public ChessGame(int gameId,Player white,Player black){
+           this(white,black,gameId);
+      
+     
+        nextGameId=Math.max(nextGameId,gameId+1);
+
+    }
+    private ChessGame(Player white ,Player black,int gameId){
+    
+         if(white==null){
             throw new IllegalArgumentException("Player can't be null");
         }
       
         if(black==null){
             throw new IllegalArgumentException("player can't be null");
         }
+        if(gameId<1){
+            throw new IllegalArgumentException("Invalid Game Id");
+        }
+
         this.whitePlayer= white;
         this.blackPlayer = black;
         this.result  = GameResult.ONGOING;
-        this.gameId = nextGameId++;
+        this.gameId=gameId;
     }
     public void displayGameInfo(){
         System.out.println("white Player : "+whitePlayer.getUsername());
