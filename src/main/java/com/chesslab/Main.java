@@ -6,45 +6,28 @@ import java.util.ArrayList;
 public class Main {
    public static void main(String[] args) {
       PlayerManager playerManager = new PlayerManager();
-      Path PlayerFilePath = Path.of("players.txt");
-      PlayerFileHandler playerFileHandler =new PlayerFileHandler();
-      try{
-   playerFileHandler.loadPlayers(PlayerFilePath,playerManager);
-      }
-      catch(IOException e){
-         System.out.println("Players loading error : "+e.getMessage());
-         return;
-      }
-      Path filePath = Path.of("games.txt");
+      Player magnus = new Player("Magnus", "magnus",2850);
+      Player hikaru = new Player("Hikaru","hikaru",2800);
+      Player me = new Player("Kidus","kidra",1505);
+
+      playerManager.addPlayer(magnus);
+      playerManager.addPlayer(hikaru);
+      playerManager.addPlayer(me);
       GameManager gameManager = new GameManager(playerManager);
-      GameFileHandler fileHandler = new GameFileHandler();
+      
      
-      try{
-          fileHandler.loadGames(filePath,gameManager,playerManager);
-          System.out.println("Loading Games successfull");
-
-      }
-      catch(IOException e){
-          System.out.println("Game Loading error : " + e.getMessage());
-          return;
-      }
+     
+       ChessGame game = gameManager.createGame(magnus,hikaru);
+      game.setResult(GameResult.ONGOING);
     
-      ArrayList <ChessGame> games = gameManager.getAllGames();
-        int index =0;
-         for(ChessGame game : games){
-          
-            System.out.println("=====Game "+(index+1)+"============");
-            game.displayGameInfo();
-            index++;
-         }
-   
-   Player magnus = playerManager.findPlayerByUsername("magnus");
-    Player hikaru = playerManager.findPlayerByUsername("hikaru");
-  ChessGame game= gameManager.createGame(magnus,hikaru);
-  System.out.println(game.getGameId()) ;
-      
-      
-
+      PlayerStatistics stats =gameManager.getPlayerStatistics(magnus);
+     
+      PlayerStatistics statsNoGames =gameManager.getPlayerStatistics(me);
+      PlayerStatistics ongoing  =gameManager.getPlayerStatistics(me);
+       System.out.println("NO games  : "+statsNoGames.getTotalWins()+","+statsNoGames.getTotalLosses()+","+statsNoGames.getTotalDraws());
+       System.out.println("ONly ongoing : "+ongoing.getTotalWins()+","+ongoing.getTotalLosses()+","+ongoing.getTotalDraws());
+    
+       System.out.println("\n");
    }
 
 }

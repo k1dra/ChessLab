@@ -88,4 +88,38 @@ public class GameManager {
     return new ArrayList<>(games);
  }
 
+ public PlayerStatistics getPlayerStatistics(Player player){
+     if(player==null){
+            throw new IllegalArgumentException();
+        }
+    PlayerStatistics stats = new PlayerStatistics();
+    
+   for(ChessGame game : games){
+       
+      if(player!=game.getWhitePlayer()&&player!=game.getBlackPlayer()){
+         continue;
+      }
+      if(game.getResult()==GameResult.ONGOING){
+        continue;
+      }
+
+    if(game.getResult()==GameResult.DRAW){
+        stats.recordDraw();
+    }
+
+      else if((player==game.getWhitePlayer()&&
+      game.getResult()==GameResult.WHITE_WON)
+      ||(player==game.getBlackPlayer()&&game.getResult()==GameResult.BLACK_WON)
+    )
+    {
+        stats.recordWin();
+      }
+     else{
+        stats.recordLoss();
+     }
+
+   }
+
+  return stats;
+}
 }
