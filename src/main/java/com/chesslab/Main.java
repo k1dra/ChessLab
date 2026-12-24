@@ -1,33 +1,25 @@
 package com.chesslab;
-
-import java.nio.file.Path;
-import java.io.IOException;
+import com.chesslab.pieces.Piece;
+import com.chesslab.pieces.PieceColor;
+import com.chesslab.pieces.Rook;
+import com.chesslab.ChessBoard;
+import com.chesslab.pieces.Bishop;
+import com.chesslab.Move;
 import java.util.ArrayList;
+import java.util.List;
 public class Main {
    public static void main(String[] args) {
-      PlayerManager playerManager = new PlayerManager();
-      Player magnus = new Player("Magnus", "magnus",2850);
-      Player hikaru = new Player("Hikaru","hikaru",2800);
-      Player me = new Player("Kidus","kidra",1505);
+     ChessBoard board = new ChessBoard();
+      Piece rook = new Rook(PieceColor.WHITE);
+      Piece bishop = new Bishop(PieceColor.WHITE);
+      board.placePiece(bishop,3,3);
+      board.placePiece(rook,5,5);
+      List<Move> moves = bishop.getPossibleMoves(board,3,3);
+      int count =0;
 
-      playerManager.addPlayer(magnus);
-      playerManager.addPlayer(hikaru);
-      playerManager.addPlayer(me);
-      GameManager gameManager = new GameManager(playerManager);
-      
-     
-     
-       ChessGame game = gameManager.createGame(magnus,hikaru);
-      game.setResult(GameResult.ONGOING);
-    
-      PlayerStatistics stats =gameManager.getPlayerStatistics(magnus);
-     
-      PlayerStatistics statsNoGames =gameManager.getPlayerStatistics(me);
-      PlayerStatistics ongoing  =gameManager.getPlayerStatistics(me);
-       System.out.println("NO games  : "+statsNoGames.getTotalWins()+","+statsNoGames.getTotalLosses()+","+statsNoGames.getTotalDraws());
-       System.out.println("ONly ongoing : "+ongoing.getTotalWins()+","+ongoing.getTotalLosses()+","+ongoing.getTotalDraws());
-    
-       System.out.println("\n");
+       for(Move move : moves){
+         count++;
+       }
+       System.out.println("The number of possible moves for the bishop is : "+count);
    }
-
 }
