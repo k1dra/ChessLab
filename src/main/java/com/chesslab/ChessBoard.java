@@ -1,4 +1,7 @@
 package com.chesslab;
+
+import java.util.List;
+import java.util.ArrayList;
 import com.chesslab.pieces.Piece;
 import com.chesslab.pieces.Rook;
 import com.chesslab.pieces.Knight;
@@ -111,5 +114,14 @@ if(move == null){
  }
  
 
+ public List<Move> getPossibleMoves(int row,int column){
  
+   List<Move> moves = new ArrayList<>();
+   Piece piece = getPieceAt(row, column);
+   if(piece==null){
+    return moves;
+   }
+   
+   return piece.getPossibleMoves(this,row,column);
+ }
 }
