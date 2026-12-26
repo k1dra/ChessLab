@@ -23,4 +23,15 @@ public class Queen  extends Piece{
 
   return  moves;
   }
+    @Override
+  public  List<Move> getAttackMoves(ChessBoard board,int row ,int column){
+    ArrayList<Move> moves = new ArrayList<>();
+     Piece rook = new Rook(getColor());
+  
+    Piece bishop = new Bishop(getColor());
+    moves.addAll(rook.getAttackMoves(board, row, column));
+    moves.addAll(bishop.getAttackMoves(board,row,column));
+    
+    return moves;
+  }
 }

@@ -36,7 +36,7 @@ public class ChessBoard {
         board.placePiece(whiteBackRank[column],0,column);
        }
        for(int column = 0 ;column < 8 ; column++){
-        board.placePiece(new Pawn(PieceColor.BLACK),1,column) ;
+        board.placePiece(new Pawn(PieceColor.WHITE),1,column) ;
        }
        //Black Pieces 
         Piece[] blackBackRank = {
@@ -53,7 +53,7 @@ public class ChessBoard {
         board.placePiece(blackBackRank[column],7,column);
        }
        for(int column = 0 ;column < 8 ; column++){
-        board.placePiece(new Pawn(PieceColor.WHITE),6,column) ;
+        board.placePiece(new Pawn(PieceColor.BLACK),6,column) ;
        }
 
        return board;
@@ -97,16 +97,29 @@ if(move == null){
   
  }
  public void placePiece(Piece piece ,int row ,int column){
+  
+  
   if(piece == null){
     throw new IllegalArgumentException("Piece can't be Null");
   }
+
   
   if(row < 0 || row> 7 || 
     column < 0 || column >7
   ){
     throw new IndexOutOfBoundsException("Invalid coordinates");
   }
-   Piece destinationPiece = getPieceAt(row,column);
+ 
+  
+  for(int i = 0;i<8;i++){
+    for(int j=0;j<8;j++){
+         if(piece==board[i][j]){
+           throw new IllegalStateException("Piece is already on the board");
+         }
+    }
+   }
+  
+  Piece destinationPiece = getPieceAt(row,column);
    if(destinationPiece!=null ){
     throw new IllegalStateException("The square is already occupied");
    }
@@ -124,4 +137,33 @@ if(move == null){
    
    return piece.getPossibleMoves(this,row,column);
  }
+ public boolean isSquareAttacked(int row,int column,PieceColor attackColor){
+ if(row < 0 || row > 7 || column < 0 || column  > 7){
+   throw new IndexOutOfBoundsException("Out of the board");
+ }
+ if(attackColor ==null){
+  throw new IllegalArgumentException("The PieceColor can't be empty");
+ }
+
+ for(int i = 0 ;i < 8;i++){
+  for(int j = 0;j < 8;j++){
+    Piece piece = getPieceAt(i,j);
+    if(piece != null&& piece.getColor()==attackColor){
+       List<Move> attacks = piece.getAttackMoves(this,i,j);
+       for(Move move : attacks){
+          if(move.getEndRow() ==row && move.getEndColumn() == column){
+            return true;
+          }
+       }
+    }
+  }
+
+ }
+  return false;
+ }
+ public boolean isKingInCheck(PieceColor kingColor){
+  
+  return false;
+ }
+ 
 }

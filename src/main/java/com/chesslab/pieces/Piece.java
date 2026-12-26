@@ -15,6 +15,6 @@ public abstract class Piece {
     }
     public abstract List<Move> getPossibleMoves(ChessBoard board ,int row,int column);
  
-    
+    public abstract List<Move> getAttackMoves(ChessBoard board,int row ,int column);
 
 }

@@ -63,4 +63,34 @@ public class Pawn extends Piece {
 
     return moves;
   }
+
+  @Override
+  public List<Move> getAttackMoves(ChessBoard board, int row, int column) {
+    ArrayList<Move> moves = new ArrayList<>();
+    int directions;
+    int nextRow;
+
+    if (getColor() == PieceColor.WHITE) {
+      directions = 1;
+    } else {
+      directions = -1;
+    }
+
+    nextRow = row + directions;
+    if (nextRow >= 0 && nextRow < 8) {
+
+      if (column - 1 >= 0) {
+
+        moves.add(new Move(row, column, row + directions, column - 1));
+
+      }
+      if (column + 1 < 8) {
+
+        moves.add(new Move(row, column, row + directions, column + 1));
+
+      }
+    }
+
+    return moves;
+  }
 }
