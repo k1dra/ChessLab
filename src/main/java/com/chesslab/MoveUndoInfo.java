@@ -7,8 +7,13 @@ public class MoveUndoInfo {
     private  final int startColumn;
     private  final int endRow;
     private  final int endColumn;
+    private final boolean whiteKingSide ;
+    private final boolean whiteQueenSide;
+    private final boolean blackKingSide ;
+    private final boolean blackQueenSide;
 
-   public  MoveUndoInfo(Piece movingPiece,Piece capturedPiece,int startRow,int startColumn,int endRow,int endColumn){
+   public  MoveUndoInfo(Piece movingPiece,Piece capturedPiece,int startRow,int startColumn,int endRow,int endColumn,
+    boolean whiteKingSide,boolean whiteQueenSide,boolean blackKingSide,boolean blackQueenSide){
         if(movingPiece==null 
             || startRow < 0||startRow > 7 ||
             startColumn < 0||startColumn > 7 || 
@@ -22,6 +27,10 @@ public class MoveUndoInfo {
             this.startColumn = startColumn;
             this.endRow = endRow;
             this.endColumn = endColumn;
+            this.whiteKingSide = whiteKingSide;
+            this.whiteQueenSide = whiteQueenSide;
+            this.blackKingSide = blackKingSide;
+            this.blackQueenSide = blackQueenSide;
     }
     public Piece  getMovingPiece(){
         return movingPiece;
@@ -40,6 +49,21 @@ public class MoveUndoInfo {
     }
     public int getEndColumn(){
         return endColumn;
+    }
+    public boolean getWhiteKingSide(){
+    return whiteKingSide;
+    }
+
+    public boolean getWhiteQueenSide(){
+    return whiteQueenSide;
+    }
+
+    public boolean getBlackKingSide(){
+    return blackKingSide;
+    }
+
+    public boolean getBlackQueenSide(){
+    return blackQueenSide;
     }
     
 }

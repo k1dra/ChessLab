@@ -14,6 +14,11 @@ import com.chesslab.pieces.PieceColor;
 public class ChessBoard {
   private Piece[][] board = new Piece[8][8];
 
+  private boolean whiteKingSide = true;
+  private boolean whiteQueenSide = true;
+  private boolean blackKingSide = true;
+  private boolean blackQueenSide = true;
+
   public ChessBoard() {
 
   }
@@ -82,11 +87,60 @@ public class ChessBoard {
     if (movingPiece == null) {
       throw new IllegalStateException("No piece at starting position");
     }
-
     Piece destinationPiece = getPieceAt(endRow, endColumn);
-
     if (destinationPiece != null && movingPiece.getColor() == destinationPiece.getColor()) {
       throw new IllegalStateException("Can't capture your own Piece");
+    }
+
+    if (movingPiece instanceof King) {
+      if (movingPiece.getColor() == PieceColor.WHITE) {
+        whiteKingSide = false;
+        whiteQueenSide = false;
+      } else {
+        blackKingSide = false;
+        blackQueenSide = false;
+      }
+
+    }
+    if (movingPiece instanceof Rook) {
+      if (movingPiece.getColor() == PieceColor.WHITE) {
+
+        if (move.getStartRow() == 0 && move.getStartColumn() == 0) {
+          whiteQueenSide = false;
+        }
+
+        else if (move.getStartRow() == 0 && move.getStartColumn() == 7) {
+          whiteKingSide = false;
+        }
+
+      }
+
+      else {
+
+        if (move.getStartRow() == 7 && move.getStartColumn() == 0) {
+          blackQueenSide = false;
+        } else if (move.getStartRow() == 7 && move.getStartColumn() == 7) {
+          blackKingSide = false;
+        }
+      }
+
+    }
+
+    if (destinationPiece instanceof Rook) {
+      if (destinationPiece.getColor() == PieceColor.WHITE) {
+        if (move.getEndRow() == 0 && move.getEndColumn() == 0) {
+          whiteQueenSide = false;
+        } else if (move.getEndRow() == 0 && move.getEndColumn() == 7) {
+          whiteKingSide = false;
+        }
+      } else {
+        if (move.getEndRow() == 7 && move.getEndColumn() == 7) {
+          blackKingSide = false;
+        } else if (move.getEndRow() == 7 && move.getEndColumn() == 0) {
+          blackQueenSide = false;
+        }
+      }
+
     }
 
     board[endRow][endColumn] = movingPiece;
@@ -186,46 +240,322 @@ public class ChessBoard {
     return false;
 
   }
- public MoveUndoInfo makeTemporaryMove(Move move){
-  
-  if(move ==null){
-    throw new IllegalArgumentException("Invalid move");
+
+  public MoveUndoInfo makeTemporaryMove(Move move) {
+
+    if (move == null) {
+      throw new IllegalArgumentException("Invalid move");
+    }
+
+    Piece movingPiece = getPieceAt(move.getStartRow(), move.getStartColumn());
+
+    if (movingPiece == null) {
+      throw new IllegalStateException("The moving piece can't be null");
+    }
+    Piece destinationPiece = getPieceAt(move.getEndRow(), move.getEndColumn());
+    if (destinationPiece != null && destinationPiece.getColor() == movingPiece.getColor()) {
+      throw new IllegalStateException("can't capture A friendly Piece");
+    }
+
+    MoveUndoInfo tempMove = new MoveUndoInfo(movingPiece, destinationPiece, move.getStartRow(), move.getStartColumn(),
+        move.getEndRow(), move.getEndColumn(),whiteKingSide,whiteQueenSide,blackKingSide,blackQueenSide);
+
+
+    if (movingPiece instanceof King) {
+      if (movingPiece.getColor() == PieceColor.WHITE) {
+        whiteKingSide = false;
+        whiteQueenSide = false;
+      } else {
+        blackKingSide = false;
+        blackQueenSide = false;
+      }
+
+    }
+    if (movingPiece instanceof Rook) {
+      if (movingPiece.getColor() == PieceColor.WHITE) {
+
+        if (move.getStartRow() == 0 && move.getStartColumn() == 0) {
+          whiteQueenSide = false;
+        }
+
+        else if (move.getStartRow() == 0 && move.getStartColumn() == 7) {
+          whiteKingSide = false;
+        }
+
+      }
+
+      else {
+
+        if (move.getStartRow() == 7 && move.getStartColumn() == 0) {
+          blackQueenSide = false;
+        } else if (move.getStartRow() == 7 && move.getStartColumn() == 7) {
+          blackKingSide = false;
+        }
+      }
+
+    }
+
+    if (destinationPiece instanceof Rook) {
+      if (destinationPiece.getColor() == PieceColor.WHITE) {
+        if (move.getEndRow() == 0 && move.getEndColumn() == 0) {
+          whiteQueenSide = false;
+        } else if (move.getEndRow() == 0 && move.getEndColumn() == 7) {
+          whiteKingSide = false;
+        }
+      } else {
+        if (move.getEndRow() == 7 && move.getEndColumn() == 7) {
+          blackKingSide = false;
+        } else if (move.getEndRow() == 7 && move.getEndColumn() == 0) {
+          blackQueenSide = false;
+        }
+      }
+
+    }
+    
+    board[move.getEndRow()][move.getEndColumn()] = movingPiece;
+    board[move.getStartRow()][move.getStartColumn()] = null;
+    return tempMove;
+
   }
 
-  Piece movingPiece =getPieceAt(move.getStartRow(),move.getStartColumn());
-  
-  if(movingPiece==null){
-    throw new IllegalStateException("The moving piece can't be null");
+  public void undoTemporaryMove(MoveUndoInfo undoInfo) {
+    if (undoInfo == null) {
+      throw new IllegalArgumentException("Invalid undo information");
+    }
+    Piece movingPiece = undoInfo.getMovingPiece();
+    Piece capturedPiece = undoInfo.getCapturedPiece();
+    int startRow = undoInfo.getStartRow();
+    int startColumn = undoInfo.getStartColumn();
+    int endRow = undoInfo.getEndRow();
+    int endColumn = undoInfo.getEndColumn();
+   
+    board[startRow][startColumn] = movingPiece;
+    board[endRow][endColumn] = capturedPiece;
+
+     whiteKingSide = undoInfo.getWhiteKingSide();
+    whiteQueenSide = undoInfo.getWhiteQueenSide();
+    blackKingSide =undoInfo.getBlackKingSide();
+    blackQueenSide =undoInfo.getBlackQueenSide();
+
   }
-  Piece destinationPiece = getPieceAt(move.getEndRow(),move.getEndColumn());
- if(destinationPiece !=null && destinationPiece.getColor() ==movingPiece.getColor()){
-  throw new IllegalStateException("can't capture A friendly Piece");
- }
- MoveUndoInfo tempMove  = new MoveUndoInfo(movingPiece,destinationPiece,move.getStartRow(),move.getStartColumn(),move.getEndRow(),move.getEndColumn());
- 
-  
-   board[move.getEndRow()][move.getEndColumn()] = movingPiece;
-   board[move.getStartRow()][move.getStartColumn()]= null;
-   return tempMove;
 
+  public boolean isMoveLegal(Move move) {
+    MoveUndoInfo undoInfo = makeTemporaryMove(move);
+    Piece piece = undoInfo.getMovingPiece();
 
- }
- public void undoTemporaryMove(MoveUndoInfo undoInfo){
-  if(undoInfo == null){
-    throw new IllegalArgumentException("Invalid undo information");
+    try {
+      if (isKingInCheck(piece.getColor())) {
+
+        return false;
+      }
+
+    } finally {
+      undoTemporaryMove(undoInfo);
+    }
+
+    return true;
   }
-  Piece movingPiece = undoInfo.getMovingPiece();
-  Piece capturedPiece = undoInfo.getCapturedPiece();
-  int startRow =undoInfo.getStartRow();
-  int startColumn = undoInfo.getStartColumn();
-  int endRow = undoInfo.getEndRow();
-  int endColumn = undoInfo.getEndColumn();
-  board[startRow][startColumn] = movingPiece;
-  board[endRow][endColumn] = capturedPiece;
 
- 
+  public List<Move> getLegalMoves(int row, int column) {
+    List<Move> moves = new ArrayList<>();
+    if (row < 0 || row > 7 || column < 0 || column > 7) {
+      throw new IndexOutOfBoundsException("THe coordinates are out of the board");
+    }
 
+    for (Move move : getPossibleMoves(row, column)) {
+      if (isMoveLegal(move)) {
+        moves.add(move);
+      }
+    }
+    return moves;
+  }
 
- }
+  public boolean canCastleKingSide(PieceColor color) {
+    if (color == null) {
+      throw new IllegalArgumentException("The color is empty");
+    }
+
+    Piece whiteRook = getPieceAt(0, 7);
+    Piece whiteKing = getPieceAt(0, 4);
+    Piece blackRook = getPieceAt(7, 7);
+    Piece blackKing = getPieceAt(7, 4);
+    if (color == PieceColor.WHITE) {
+      if (!(whiteKingSide) ||
+          !(whiteKing instanceof King) ||
+          whiteKing.getColor() != PieceColor.WHITE ||
+          !(whiteRook instanceof Rook) ||
+          whiteRook.getColor() != PieceColor.WHITE) {
+       return false;
+      }
+       if(getPieceAt(0,5)!=null || getPieceAt(0,6)!=null){
+        return false;
+      }
+
+       if(isKingInCheck(color)||
+          isSquareAttacked(0,5,PieceColor.BLACK)||
+          isSquareAttacked(0,6,PieceColor.BLACK)){
+            return false;
+        }
+
+    } else {
+      if (!(blackKingSide) ||
+          !(blackKing instanceof King) ||
+          blackKing.getColor() != PieceColor.BLACK ||
+          !(blackRook instanceof Rook) ||
+          blackRook.getColor() != PieceColor.BLACK) {
+        return false;
+      }
+       if(getPieceAt(7,5)!=null || getPieceAt(7,6)!=null){
+        return false;
+      }
+     
+        if(isKingInCheck(color)||
+          isSquareAttacked(7,5,PieceColor.WHITE)||
+          isSquareAttacked(7,6,PieceColor.WHITE)){
+            return false;
+        }
+    }
+   
+
+    return true;
+  }
+  public boolean canCastleQueenSide(PieceColor color){
+    if(color == null){
+      throw new IllegalArgumentException("The color can't be empty");
+    }
+
+    if(color == PieceColor.WHITE){
+       if(!(whiteQueenSide)||
+       !(getPieceAt(0,4) instanceof King)||
+        getPieceAt(0,4).getColor()!= PieceColor.WHITE ||
+       !(getPieceAt(0,0) instanceof Rook) ||
+        getPieceAt(0,0).getColor()!= PieceColor.WHITE 
+      ) {
+        return false;
+      }
+      if(getPieceAt(0,3)!=null||
+         getPieceAt(0,2)!=null||
+        getPieceAt(0,1)!=null){
+        return false;
+      }
+      if(isKingInCheck(color)||
+      isSquareAttacked(0,3,PieceColor.BLACK)||
+      isSquareAttacked(0, 2, PieceColor.BLACK)
+      ){
+            return false;
+      }
+         
+    }
+    else{
+       if(!(blackQueenSide)||
+       !(getPieceAt(7,4) instanceof King)||
+        getPieceAt(7,4).getColor()!= PieceColor.BLACK ||
+       !(getPieceAt(7,0) instanceof Rook) ||
+        getPieceAt(7,0).getColor()!= PieceColor.BLACK 
+      ) {
+        return false;
+      }
+      if(getPieceAt(7,3)!=null||
+         getPieceAt(7,2)!=null||
+         getPieceAt(7,1)!=null){
+        return false;
+      }
+      if(isKingInCheck(color)||
+      isSquareAttacked(7,3,PieceColor.WHITE)||
+      isSquareAttacked(7, 2, PieceColor.WHITE)
+      ){
+            return false;
+      }
+    }
   
+    return true;
+
+  }
+  public void castle(PieceColor color,boolean kingSide){
+
+    int row;
+    int kingDestinationColumn;
+    int rookDestinationColumn;
+    Piece king;
+    Piece rook;
+    if(color == null){
+      throw new IllegalArgumentException("The color can't be empty");
+    }
+    if(kingSide){
+       if(canCastleKingSide(color)){
+          if(color == PieceColor.WHITE){
+         
+            king = getPieceAt(0, 4);
+            rook  = getPieceAt(0,7);
+             row = 0;
+             kingDestinationColumn = 6;
+             rookDestinationColumn = 5;
+             board[row][kingDestinationColumn]=king;
+             board[row][rookDestinationColumn]=rook;
+            board[row][4] =null;
+            board[row][7] = null;
+             
+            whiteKingSide =false;
+            whiteQueenSide = false;
+          }
+          else{
+             king = getPieceAt(7, 4);
+            rook  = getPieceAt(7,7);
+             row = 7;
+             kingDestinationColumn = 6;
+             rookDestinationColumn = 5;
+             
+             board[row][kingDestinationColumn]=king;
+             board[row][rookDestinationColumn]=rook;
+            
+            board[row][4] =null;
+            board[row][7] = null;
+           
+            blackKingSide = false;
+            blackQueenSide = false;
+          }
+           
+       }
+       else{
+        throw new IllegalStateException("Can't castle King side");
+       }
+    }
+    else{
+      if(canCastleQueenSide(color)){
+        if(color == PieceColor.WHITE){
+            king = getPieceAt(0, 4);
+            rook  = getPieceAt(0,0);
+             row = 0;
+             kingDestinationColumn = 2;
+             rookDestinationColumn = 3;
+             board[row][kingDestinationColumn]=king;
+             board[row][rookDestinationColumn]=rook;
+            
+             board[row][4] =null;
+            board[row][0] = null;
+
+            whiteKingSide =false;
+            whiteQueenSide = false;
+          }
+          else{
+             king = getPieceAt(7, 4);
+            rook  = getPieceAt(7,0);
+             row = 7;
+             kingDestinationColumn = 2;
+             rookDestinationColumn = 3;
+             board[row][kingDestinationColumn]=king;
+             board[row][rookDestinationColumn]=rook;
+            
+             board[row][4] =null;
+            board[row][0] = null;
+
+            blackKingSide = false;
+            blackQueenSide = false;
+          }
+      }
+      else{
+         throw new IllegalStateException("Can't castle Queen side");
+      }
+    }
+  }
 }

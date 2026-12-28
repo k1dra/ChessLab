@@ -15,23 +15,25 @@ import java.util.List;
 
 public class Main {
    public static void main(String[] args) {
-     ChessBoard board = new ChessBoard();
-      Piece rook = new Rook(PieceColor.WHITE);
-      Piece knight  = new Knight(PieceColor.BLACK);
-      Piece queen = new Queen(PieceColor.WHITE);
-     Piece bishop = new Bishop(PieceColor.WHITE);
-     Piece pawn  = new Pawn (PieceColor.BLACK);
-     Piece king = new King(PieceColor.WHITE);
-  
-      board.placePiece(rook,3,0);
-      board.placePiece(knight,3,5);
-      board.makeTemporaryMove(new Move(3,0,3,5));
-      
+ChessBoard board = new ChessBoard();
 
-      System.out.println("temporary Move at from 3,3 -> 3,5"+"Piece at 3,5 "+board.getPieceAt(3,5).getClass().getSimpleName());
-     board.undoTemporaryMove(new MoveUndoInfo(rook,knight,3,0,3,5));
+King whiteKing = new King(PieceColor.WHITE);
+Rook whiteRook = new Rook(PieceColor.WHITE);
+Rook blackRook = new Rook(PieceColor.BLACK);
 
-         System.out.println("temporary Move at from 3,3 -> 3,5"+"Piece at 3,0"+board.getPieceAt(3,0).getClass().getSimpleName()+"Piece at 3,5  "+board.getPieceAt(3,5).getClass().getSimpleName());
-     
+board.placePiece(whiteKing, 0, 4);
+board.placePiece(whiteRook, 0, 7);
+board.placePiece(blackRook, 1, 7);
+
+MoveUndoInfo undo = board.makeTemporaryMove(new Move(1, 7, 0, 7));
+
+System.out.println(board.getPieceAt(0, 7) == blackRook); // true
+System.out.println(board.canCastleKingSide(PieceColor.WHITE)); // false
+
+board.undoTemporaryMove(undo);
+
+System.out.println(board.getPieceAt(0, 7) == whiteRook); // true
+System.out.println(board.getPieceAt(1, 7) == blackRook); // true
+System.out.println(board.canCastleKingSide(PieceColor.WHITE)); // true
     }
 }
