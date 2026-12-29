@@ -17,23 +17,25 @@ public class Main {
    public static void main(String[] args) {
 ChessBoard board = new ChessBoard();
 
-King whiteKing = new King(PieceColor.WHITE);
-Rook whiteRook = new Rook(PieceColor.WHITE);
-Rook blackRook = new Rook(PieceColor.BLACK);
+board.placePiece(new King(PieceColor.WHITE), 4, 0);
+board.placePiece(new Rook(PieceColor.BLACK), 4, 7);
+board.placePiece(new King(PieceColor.BLACK), 7, 4);
 
-board.placePiece(whiteKing, 0, 4);
-board.placePiece(whiteRook, 0, 7);
-board.placePiece(blackRook, 1, 7);
+board.placePiece(new Pawn(PieceColor.WHITE), 4, 2);
+board.placePiece(new Pawn(PieceColor.BLACK), 6, 3);
 
-MoveUndoInfo undo = board.makeTemporaryMove(new Move(1, 7, 0, 7));
+// Black plays d7-d5
+board.movePiece(new Move(6, 3, 4, 3));
 
-System.out.println(board.getPieceAt(0, 7) == blackRook); // true
-System.out.println(board.canCastleKingSide(PieceColor.WHITE)); // false
+// White attempts en passant: c5-d6
+Move enPassant = board.getEnpassantMove(4, 2);
 
-board.undoTemporaryMove(undo);
-
-System.out.println(board.getPieceAt(0, 7) == whiteRook); // true
-System.out.println(board.getPieceAt(1, 7) == blackRook); // true
-System.out.println(board.canCastleKingSide(PieceColor.WHITE)); // true
+System.out.println(enPassant != null);
+System.out.println(board.isMoveLegal(enPassant));
+System.out.println(board.getPieceAt(4, 0) instanceof King);
+System.out.println(board.getPieceAt(4, 2) instanceof Pawn);
+System.out.println(board.getPieceAt(4, 3) instanceof Pawn);
+System.out.println(board.getPieceAt(4, 7) instanceof Rook);
+System.out.println(board.getEnpassantMove(4, 2) != null);
     }
 }

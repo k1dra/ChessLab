@@ -50,6 +50,7 @@ public class Pawn extends Piece {
           moves.add(new Move(row, column, row + directions, column - 1));
 
         }
+        
       }
       if (column + 1 < 8) {
         Piece right = board.getPieceAt(row + directions, column + 1);
@@ -58,6 +59,12 @@ public class Pawn extends Piece {
           moves.add(new Move(row, column, row + directions, column + 1));
         }
       }
+     
+     Move move = board.getEnpassantMove(row, column);
+     if(move!=null){
+         moves.add(move);
+      }
+
 
     }
 
